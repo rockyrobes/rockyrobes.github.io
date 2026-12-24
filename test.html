@@ -1,15 +1,97 @@
 <html>
-    <head>
-        <title>Art</title>
-    </head>
-
     <body>
-        <center>
-            <a href="https://www.last.fm/user/Smardee">
-                <img src="https://lastfm-recently-played.jeffreyca.workers.dev/svg?user=Smardee&amp;theme=transparent&amp;count=1&amp;logo=0&amp;profile=off&amp;loved=off&amp;text_color=deb887&amp;artist_color=ab8d63&amp;meta_color=ab8d63&amp;accent_color=deb887" alt="Last.fm recently played" width="400" />
-            </a>
-            <br>
-            <iframe src="//rss.bloople.net/?url=https%3A%2F%2Fletterboxd.com%2Frockyrobes%2Frss%2F&limit=5&showtitle=false&showicon=true&striphtml=true&type=html"></iframe>
-        </center>
-    </body>
+        <h1>Pictures</h1>
+        
+        <div class="full" id="fullimgbox">
+            <img src="images/camera/bird.jpg" id="fullimg">
+            <span onclick="closeFullImg()">x</span>
+        </div>
+
+        <div class="gallery">
+            <img src="images/camera/bird.jpg" onclick="openFullImg(this.src)">
+            <img src="images/camera/lake.jpg" onclick="openFullImg(this.src)"> 
+            <img src="images/camera/sign.JPG" onclick="openFullImg(this.src)"> 
+            <img src="images/camera/double.JPG" onclick="openFullImg(this.src)"> 
+
+        </div>
+
+        <script>
+            var fullimgBox = document.getElementById("fullimgbox")
+            var fullImg = document.getElementById("fullimg")
+
+            function openFullImg(pic){
+                fullimgBox.style.display = "flex";
+                fullimg.src = pic;
+            }
+
+            function closeFullImg(){
+                fullimgBox.style.display = "none";
+            }
+
+
+        </script>
+    </body>   
 </html>
+<style>
+    .full {
+        width: 100%;
+        height: 100vh;
+        background: rgba(0, 0, 0, 0.9);
+        position: fixed;
+        top: 0;
+        left: 0;
+        display: none;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .full img{
+        width: 45%;       
+    }
+
+    .full span{
+        position: absolute;
+        top: 3%;
+        right: 5%;
+        font-size: 30px;
+        color: bisque;
+        cursor: pointer;
+        font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    }
+
+    .gallery {
+        margin: 10px;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, 25vh);
+        column-gap: 10px;
+        row-gap: 5px;
+        cursor:pointer;
+    }
+
+    .gallery img{
+        width: 100%;
+        border: 2px inset rgb(207, 172, 119);
+    }
+ 
+
+    body {
+        height:100%;
+        background-image:url("images/beetle.png");
+        background-color:darkolivegreen;
+        background-size: 200px;
+        background-position-y: bottom;
+        background-repeat:repeat-x;
+        background-attachment: fixed;
+        color:burlywood;
+    }
+
+    h1 {
+        font-size: 50px;
+        text-align: center;
+        color:bisque;
+        margin:25px;
+        padding: 15px;
+        border: 10px outset olive;
+        border-radius: 5px;
+    }
+</style>
